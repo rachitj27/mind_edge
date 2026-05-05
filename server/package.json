@@ -1,0 +1,33 @@
+{
+  "name": "mindedge-server",
+  "version": "1.0.0",
+  "scripts": {
+    "predev": "node -e \"const {execSync}=require('child_process');try{const out=execSync('netstat -ano').toString();const m=out.match(/TCP[\\s\\S]*?:3001[\\s\\S]*?LISTENING[\\s\\S]*?(\\d+)/);if(m)execSync('taskkill /F /PID '+m[1]);}catch(e){}\"",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed": "tsx src/db/seed.ts"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "drizzle-orm": "^0.29.3",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "groq-sdk": "^1.1.2"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/express-session": "^1.17.10",
+    "@types/node": "^20.11.5",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

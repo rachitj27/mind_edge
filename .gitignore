@@ -1,0 +1,11 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+server/mindedge.db
+server/mindedge.db-shm
+server/mindedge.db-wal
+server/dist/
+client/dist/
+.env
+.env.example
+*.env.local

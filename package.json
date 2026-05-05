@@ -1,0 +1,15 @@
+{
+  "name": "mindedge",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "kill": "node kill-ports.js",
+    "dev": "node kill-ports.js && concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "db:migrate": "npm run migrate --prefix server",
+    "db:seed": "npm run seed --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
